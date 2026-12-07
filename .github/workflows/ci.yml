@@ -26,5 +26,6 @@ jobs:
 
       - name: Executar testes unitários e de integração (Pytest)
         run: |
-          cd backend
+          TEST_DIR=$(dirname "$(find . -name "test_app.py" | head -n 1)")
+          cd "$TEST_DIR"
           pytest --cov=main --cov-report=term-missing -v
